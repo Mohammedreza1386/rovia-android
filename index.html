@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,75 +6,317 @@
 <meta name="theme-color" content="#10131c">
 <title>Rovia | دستیار شخصی</title>
 <style>
-:root{color-scheme:dark;--bg:#10131c;--panel:#191e2a;--panel2:#202737;--text:#f4f6fb;--muted:#9ba6bb;--accent:#8b7cff;--border:#2d3547}
+:root{
+  color-scheme:dark;
+  --bg:#10131c;
+  --panel:#191e2a;
+  --panel2:#202737;
+  --text:#f4f6fb;
+  --muted:#9ba6bb;
+  --accent:#8b7cff;
+  --border:#2d3547
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Tahoma,Arial,sans-serif
+}
 button,input,textarea{font:inherit}
 button{cursor:pointer}
-.app{display:flex;height:100dvh;max-width:1500px;margin:auto}
-.sidebar{width:270px;background:#141925;border-left:1px solid var(--border);padding:18px;display:flex;flex-direction:column;gap:14px}
-.brand{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:bold;padding:6px}
-.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#9a8bff,#5c49d8);display:grid;place-items:center;font-size:24px}
-.btn{border:1px solid var(--border);background:var(--panel2);color:var(--text);padding:11px 13px;border-radius:12px}
-.btn.primary{background:var(--accent);border-color:var(--accent);color:white}
+.app{
+  display:flex;
+  height:100dvh;
+  max-width:1500px;
+  margin:auto
+}
+.sidebar{
+  width:270px;
+  background:#141925;
+  border-left:1px solid var(--border);
+  padding:18px;
+  display:flex;
+  flex-direction:column;
+  gap:14px
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:23px;
+  font-weight:bold;
+  padding:6px
+}
+.logo{
+  width:42px;
+  height:42px;
+  border-radius:14px;
+  background:linear-gradient(135deg,#9a8bff,#5c49d8);
+  display:grid;
+  place-items:center;
+  font-size:24px
+}
+.btn{
+  border:1px solid var(--border);
+  background:var(--panel2);
+  color:var(--text);
+  padding:11px 13px;
+  border-radius:12px
+}
+.btn.primary{
+  background:var(--accent);
+  border-color:var(--accent);
+  color:white
+}
 .btn:hover{filter:brightness(1.1)}
-.section-label{font-size:12px;color:var(--muted);margin-top:5px}
-.history{display:flex;flex-direction:column;gap:7px;overflow:auto;flex:1}
-.history-item{display:flex;align-items:center;gap:7px;border:1px solid transparent;border-radius:10px;padding:10px;background:transparent;color:var(--text);text-align:right}
-.history-item.active{background:var(--panel2);border-color:var(--border)}
-.history-item .name{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.history-item .delete{color:#ff9a9a;padding:2px 5px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.section-label{
+  font-size:12px;
+  color:var(--muted);
+  margin-top:5px
+}
+.history{
+  display:flex;
+  flex-direction:column;
+  gap:7px;
+  overflow:auto;
+  flex:1
+}
+.history-item{
+  display:flex;
+  align-items:center;
+  gap:7px;
+  border:1px solid transparent;
+  border-radius:10px;
+  padding:10px;
+  background:transparent;
+  color:var(--text);
+  text-align:right
+}
+.history-item.active{
+  background:var(--panel2);
+  border-color:var(--border)
+}
+.history-item .name{
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.history-item .delete{
+  color:#ff9a9a;
+  padding:2px 5px
+}
 .sidebar-bottom{display:grid;gap:8px}
-.main{min-width:0;flex:1;display:flex;flex-direction:column}
-.topbar{height:68px;flex-shrink:0;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 22px;gap:12px}
-.top-title{font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.status{font-size:12px;color:#8ce0b3;margin-top:5px}
-.messages{flex:1;overflow:auto;padding:26px max(18px,calc((100% - 800px)/2));display:flex;flex-direction:column;gap:18px;scroll-behavior:smooth}
-.welcome{text-align:center;margin:auto 0;color:var(--muted);line-height:2}
-.welcome .big-logo{font-size:48px;margin-bottom:8px}
-.welcome h1{font-size:27px;color:var(--text);margin:0}
+.main{
+  min-width:0;
+  flex:1;
+  display:flex;
+  flex-direction:column
+}
+.topbar{
+  height:68px;
+  flex-shrink:0;
+  border-bottom:1px solid var(--border);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 22px;
+  gap:12px
+}
+.top-title{
+  font-weight:bold;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.status{
+  font-size:12px;
+  color:#8ce0b3;
+  margin-top:5px
+}
+.messages{
+  flex:1;
+  overflow:auto;
+  padding:26px max(18px,calc((100% - 800px)/2));
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+  scroll-behavior:smooth
+}
+.welcome{
+  text-align:center;
+  margin:auto 0;
+  color:var(--muted);
+  line-height:2
+}
+.welcome .big-logo{
+  font-size:48px;
+  margin-bottom:8px
+}
+.welcome h1{
+  font-size:27px;
+  color:var(--text);
+  margin:0
+}
 .welcome p{font-size:14px}
-.suggestions{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:20px}
-.suggestion{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:18px;padding:9px 12px;font-size:13px}
-.message{max-width:90%;display:flex;flex-direction:column;gap:6px}
+.suggestions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap;
+  justify-content:center;
+  margin-top:20px
+}
+.suggestion{
+  border:1px solid var(--border);
+  background:var(--panel);
+  color:var(--text);
+  border-radius:18px;
+  padding:9px 12px;
+  font-size:13px
+}
+.message{
+  max-width:90%;
+  display:flex;
+  flex-direction:column;
+  gap:6px
+}
 .message.user{align-self:flex-start}
 .message.bot{align-self:flex-end}
-.message-label{font-size:11px;color:var(--muted)}
-.bubble{padding:13px 15px;border-radius:16px;line-height:1.95;white-space:pre-wrap;overflow-wrap:anywhere}
-.user .bubble{background:#34315b;border-bottom-left-radius:5px}
-.bot .bubble{background:var(--panel);border:1px solid var(--border);border-bottom-right-radius:5px}
-.composer-wrap{padding:12px 18px 18px;border-top:1px solid var(--border)}
-.composer{max-width:800px;margin:auto;border:1px solid #3b4358;background:var(--panel);border-radius:17px;padding:10px;display:flex;align-items:flex-end;gap:8px}
-#message{flex:1;min-width:0;resize:none;max-height:160px;border:0;outline:0;background:transparent;color:var(--text);padding:9px;line-height:1.7}
+.message-label{
+  font-size:11px;
+  color:var(--muted)
+}
+.bubble{
+  padding:13px 15px;
+  border-radius:16px;
+  line-height:1.95;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere
+}
+.user .bubble{
+  background:#34315b;
+  border-bottom-left-radius:5px
+}
+.bot .bubble{
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-bottom-right-radius:5px
+}
+.composer-wrap{
+  padding:12px 18px 18px;
+  border-top:1px solid var(--border)
+}
+.composer{
+  max-width:800px;
+  margin:auto;
+  border:1px solid #3b4358;
+  background:var(--panel);
+  border-radius:17px;
+  padding:10px;
+  display:flex;
+  align-items:flex-end;
+  gap:8px
+}
+#message{
+  flex:1;
+  min-width:0;
+  resize:none;
+  max-height:160px;
+  border:0;
+  outline:0;
+  background:transparent;
+  color:var(--text);
+  padding:9px;
+  line-height:1.7
+}
 #message::placeholder{color:var(--muted)}
 #send{min-width:48px;height:44px}
-.hint{text-align:center;color:var(--muted);font-size:11px;margin-top:10px}
+.hint{
+  text-align:center;
+  color:var(--muted);
+  font-size:11px;
+  margin-top:10px
+}
 .mobile-history{display:none}
-.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:18px;z-index:5}
-.modal{width:min(420px,100%);background:var(--panel);border:1px solid var(--border);border-radius:18px;padding:20px;display:grid;gap:13px}
-.modal input{width:100%;padding:12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);color:var(--text)}
-.modal-actions{display:flex;gap:8px;flex-wrap:wrap}
-.small{font-size:12px;color:var(--muted);line-height:1.8}
+.modal-backdrop{
+  position:fixed;
+  inset:0;
+  background:#0009;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:5
+}
+.modal{
+  width:min(420px,100%);
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:18px;
+  padding:20px;
+  display:grid;
+  gap:13px
+}
+.modal input{
+  width:100%;
+  padding:12px;
+  border-radius:10px;
+  border:1px solid var(--border);
+  background:var(--bg);
+  color:var(--text)
+}
+.modal-actions{
+  display:flex;
+  gap:8px;
+  flex-wrap:wrap
+}
+.small{
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.8
+}
 @media(max-width:700px){
- .app{height:100dvh}
- .sidebar{display:none}
- .topbar{height:60px;padding:0 13px}
- .mobile-history{display:flex;gap:7px;padding:9px 12px;overflow-x:auto;border-bottom:1px solid var(--border)}
- .mobile-history .btn{white-space:nowrap;font-size:12px;padding:8px 10px}
- .messages{padding:18px 13px}
- .message{max-width:95%}
- .composer-wrap{padding:10px 10px 13px}
- .welcome h1{font-size:23px}
+  .app{height:100dvh}
+  .sidebar{display:none}
+  .topbar{height:60px;padding:0 13px}
+  .mobile-history{
+    display:flex;
+    gap:7px;
+    padding:9px 12px;
+    overflow-x:auto;
+    border-bottom:1px solid var(--border)
+  }
+  .mobile-history .btn{
+    white-space:nowrap;
+    font-size:12px;
+    padding:8px 10px
+  }
+  .messages{padding:18px 13px}
+  .message{max-width:95%}
+  .composer-wrap{padding:10px 10px 13px}
+  .welcome h1{font-size:23px}
 }
 </style>
 </head>
+
 <body>
 <div class="app">
+
   <aside class="sidebar">
-    <div class="brand"><div class="logo">✦</div><span>Rovia</span></div>
-    <button class="btn primary" id="newChat">＋ گفت‌وگوی جدید</button>
+    <div class="brand">
+      <div class="logo">✦</div>
+      <span>Rovia</span>
+    </div>
+
+    <button class="btn primary" id="newChat">
+      ＋ گفت‌وگوی جدید
+    </button>
+
     <div class="section-label">تاریخچه گفتگوها</div>
     <div class="history" id="history"></div>
+
     <div class="sidebar-bottom">
       <button class="btn" id="settings">⚙ تنظیمات</button>
       <button class="btn" id="exportChats">⇩ خروجی تاریخچه</button>
@@ -83,6 +324,7 @@ button{cursor:pointer}
   </aside>
 
   <main class="main">
+
     <header class="topbar">
       <div>
         <div class="top-title" id="chatTitle">گفت‌وگوی جدید</div>
@@ -108,11 +350,17 @@ button{cursor:pointer}
 
     <div class="composer-wrap">
       <form class="composer" id="form">
-        <textarea id="message" rows="1" placeholder="پیامت را برای روویا بنویس..." aria-label="پیام"></textarea>
+        <textarea
+          id="message"
+          rows="1"
+          placeholder="پیامت را برای روویا بنویس..."
+          aria-label="پیام"
+        ></textarea>
         <button class="btn primary" id="send" type="submit" aria-label="ارسال پیام">➤</button>
       </form>
       <div class="hint">Enter برای ارسال · Shift + Enter برای خط جدید</div>
     </div>
+
   </main>
 </div>
 
@@ -121,7 +369,10 @@ button{cursor:pointer}
     <h3 style="margin:0">تنظیمات روویا</h3>
     <label for="userName">نامی که روویا صدایت می‌کند</label>
     <input id="userName" maxlength="50" placeholder="مثلاً رضا">
-    <p class="small">اطلاعات این نسخه فقط در حافظهٔ محلی همین مرورگر ذخیره می‌شوند. این نسخه هنوز به مدل هوش مصنوعی آنلاین متصل نیست.</p>
+    <p class="small">
+      گفتگوها و نام در حافظه محلی مرورگر ذخیره می‌شوند.
+      پاسخ‌های هوشمند از طریق سرویس Groq دریافت می‌شوند.
+    </p>
     <div class="modal-actions">
       <button class="btn primary" id="saveName">ذخیره نام</button>
       <button class="btn" id="closeSettings">بستن</button>
@@ -131,13 +382,13 @@ button{cursor:pointer}
 </div>
 
 <script>
-  
 const STORAGE_KEY = 'rovia_chats_v2';
 const ACTIVE_KEY = 'rovia_active_v2';
 const NAME_KEY = 'rovia_name_v2';
 const FACTS_KEY = 'rovia_facts_v3';
 
 const $ = id => document.getElementById(id);
+
 const chatBox = $('chat');
 const form = $('form');
 const input = $('message');
@@ -175,7 +426,13 @@ function currentChat() {
 }
 
 function createChat() {
-  const c = { id: makeId(), title: 'گفت‌وگوی جدید', messages: [], created: Date.now() };
+  const c = {
+    id: makeId(),
+    title: 'گفت‌وگوی جدید',
+    messages: [],
+    created: Date.now()
+  };
+
   chats.unshift(c);
   activeId = c.id;
   saveAll();
@@ -185,8 +442,13 @@ function createChat() {
 
 function deleteChat(id) {
   chats = chats.filter(c => c.id !== id);
-  if (activeId === id) activeId = chats[0]?.id || null;
+
+  if (activeId === id) {
+    activeId = chats[0]?.id || null;
+  }
+
   if (!activeId) createChat();
+
   saveAll();
   render();
 }
@@ -194,22 +456,42 @@ function deleteChat(id) {
 function addMessage(role, text) {
   const c = currentChat();
   if (!c) return;
-  c.messages.push({ role, text, time: Date.now() });
+
+  c.messages.push({
+    role,
+    text,
+    time: Date.now()
+  });
+
   if (c.title === 'گفت‌وگوی جدید' && role === 'user') {
     c.title = text.slice(0, 32) + (text.length > 32 ? '…' : '');
   }
+
   saveAll();
+}
+
+function escapeHTML(text) {
+  return String(text).replace(/[&<>"']/g, ch => ({
+    '&':'&amp;',
+    '<':'&lt;',
+    '>':'&gt;',
+    '"':'&quot;',
+    "'":'&#39;'
+  })[ch]);
 }
 
 function render() {
   const c = currentChat();
+
   chatBox.replaceChildren();
   titleBox.textContent = c?.title || 'گفت‌وگوی جدید';
 
   if (!c || c.messages.length === 0) {
     const welcome = document.createElement('div');
+
     welcome.className = 'welcome';
     welcome.id = 'welcome';
+
     welcome.innerHTML = `
       <div class="big-logo">✦</div>
       <h1>سلام${userName ? ' ' + escapeHTML(userName) : ''}، من روویا هستم</h1>
@@ -219,17 +501,27 @@ function render() {
         <button class="suggestion" data-prompt="چه کارهایی می‌توانی انجام بدهی؟">چه کارهایی بلدی؟</button>
         <button class="suggestion" data-prompt="اسم من رضا است">آزمایش حافظه</button>
       </div>`;
+
     chatBox.append(welcome);
+
   } else {
+
     c.messages.forEach(m => {
       const wrap = document.createElement('div');
-      wrap.className = 'message ' + (m.role === 'user' ? 'user' : 'bot');
+
+      wrap.className =
+        'message ' + (m.role === 'user' ? 'user' : 'bot');
+
       const label = document.createElement('div');
       label.className = 'message-label';
-      label.textContent = m.role === 'user' ? (userName || 'شما') : '✦ روویا';
+
+      label.textContent =
+        m.role === 'user' ? (userName || 'شما') : '✦ روویا';
+
       const bubble = document.createElement('div');
       bubble.className = 'bubble';
       bubble.textContent = m.text;
+
       wrap.append(label, bubble);
       chatBox.append(wrap);
     });
@@ -239,49 +531,54 @@ function render() {
   chatBox.scrollTop = chatBox.scrollHeight;
 }
 
-function escapeHTML(text) {
-  return String(text).replace(/[&<>"']/g, ch => ({
-    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
-  })[ch]);
-}
-
 function renderHistory() {
   historyBox.replaceChildren();
   mobileHistory.replaceChildren();
 
   chats.forEach(c => {
     const row = document.createElement('div');
-    row.className = 'history-item' + (c.id === activeId ? ' active' : '');
+
+    row.className =
+      'history-item' + (c.id === activeId ? ' active' : '');
+
     const open = document.createElement('button');
     open.className = 'history-item';
     open.style.flex = '1';
     open.style.minWidth = '0';
     open.textContent = '▤ ' + c.title;
+
     open.onclick = () => {
       activeId = c.id;
       saveAll();
       render();
     };
+
     row.append(open);
 
     const del = document.createElement('button');
     del.className = 'delete';
     del.textContent = '×';
     del.title = 'حذف گفتگو';
+
     del.onclick = () => {
-      if (confirm('این گفتگو حذف شود؟')) deleteChat(c.id);
+      if (confirm('این گفتگو حذف شود؟')) {
+        deleteChat(c.id);
+      }
     };
+
     row.append(del);
     historyBox.append(row);
 
     const mobile = document.createElement('button');
     mobile.className = 'btn';
     mobile.textContent = c.title;
+
     mobile.onclick = () => {
       activeId = c.id;
       saveAll();
       render();
     };
+
     mobileHistory.append(mobile);
   });
 
@@ -289,20 +586,24 @@ function renderHistory() {
   newButton.className = 'btn primary';
   newButton.textContent = '＋ گفت‌وگوی جدید';
   newButton.onclick = createChat;
+
   mobileHistory.prepend(newButton);
 }
 
 function rememberFact(key, value) {
   facts = facts.filter(f => f.key !== key);
-  facts.push({ key, value, time: Date.now() });
+  facts.push({
+    key,
+    value,
+    time: Date.now()
+  });
   saveAll();
 }
 
 function findFact(key) {
   return facts.find(f => f.key === key)?.value || '';
 }
-
-function normalize(text) {
+ function normalize(text) {
   return text.toLowerCase()
     .replace(/[ًٌٍَُِّْـ]/g, '')
     .replace(/ي/g, 'ی')
@@ -311,124 +612,100 @@ function normalize(text) {
 }
 
 function findPastMessages(query) {
-  const words = normalize(query).split(/\s+/).filter(w => w.length > 2);
+  const words = normalize(query)
+    .split(/\s+/)
+    .filter(w => w.length > 2);
+
   if (!words.length) return [];
 
   const results = [];
+
   chats.forEach(c => {
     c.messages.forEach(m => {
       if (m.role !== 'user') return;
+
       const text = normalize(m.text);
       const score = words.filter(w => text.includes(w)).length;
-      if (score > 0) results.push({ text: m.text, score, title: c.title });
+
+      if (score > 0) {
+        results.push({
+          text: m.text,
+          score,
+          title: c.title
+        });
+      }
     });
   });
-  return results.sort((a, b) => b.score - a.score).slice(0, 3);
+
+  return results
+    .sort((a, b) => b.score - a.score)
+    .slice(0, 3);
 }
 
-function respond(message) {
+function updateMemory(message) {
   const raw = message.trim();
-  const t = normalize(raw);
-  const nameMatch = raw.match(/(?:اسم من|اسمم|من روویا رو صدا کن|من را)\s*(?:،|:)?\s*([آ-یA-Za-z][آ-یA-Za-z\s]{0,35}?)(?:\s+است|\s+هستم|[.!،؟]|$)/);
 
-  if (nameMatch && /اسم من|اسمم/.test(raw)) {
+  const nameMatch = raw.match(
+    /(?:اسم من|اسمم)\s*(?:،|:)?\s*([آ-یA-Za-z][آ-یA-Za-z\s]{0,35}?)(?:\s+است|\s+هستم|[.!،؟]|$)/
+  );
+
+  if (nameMatch) {
     const name = nameMatch[1].trim().replace(/\s+/g, ' ');
+
     if (name) {
       userName = name;
       rememberFact('name', name);
-      saveAll();
-      return `خوشحالم که شناختمت، ${name}! 😊 اسمت را در همین مرورگر ذخیره کردم.`;
     }
   }
 
-  if (/اسم من چیه|اسمم چیه|من کی هستم|اسمم یادت/.test(t)) {
-    const savedName = findFact('name') || userName;
-    return savedName
-      ? `اسم تو ${savedName} است؛ این را از اطلاعات ذخیره‌شده در همین مرورگر می‌گویم.`
-      : 'هنوز اسمت را نمی‌دانم. می‌توانی بگویی «اسم من رضا است».';
-  }
+  const goalMatch = raw.match(
+    /(?:هدف من|پروژه من|دارم روی پروژه)\s*(?:این است که|اینکه|:)?\s*(.{3,100})/
+  );
 
-  const goalMatch = raw.match(/(?:هدف من|پروژه من|دارم روی پروژه)\s*(?:این است که|اینکه|:)?\s*(.{3,100})/);
   if (goalMatch) {
     rememberFact('goal', goalMatch[1].trim());
-    return 'این موضوع را برای گفتگوهای بعدی همین مرورگر یادداشت کردم. هر وقت خواستی می‌توانیم ادامه‌اش بدهیم.';
+  }
+}
+
+function getMemoryContext() {
+  const savedName = findFact('name') || userName;
+  const goal = findFact('goal');
+
+  const details = [];
+
+  if (savedName) {
+    details.push('نام کاربر: ' + savedName);
   }
 
-  if (/هدفم چیه|هدف من چی بود|پروژه من چی بود/.test(t)) {
-    const goal = findFact('goal');
-    return goal ? `چیزی که ذخیره کرده‌ام این است: ${goal}` :
-      'هنوز هدفی در حافظهٔ اطلاعاتی من ثبت نشده است. می‌توانی بگویی «هدف من ... است».';
+  if (goal) {
+    details.push('هدف یا پروژه کاربر: ' + goal);
   }
 
-  if (/چه چیزهایی درباره من میدونی|چی درباره من میدونی|چه چیزهایی یادت/.test(t)) {
-    const details = [];
-    const savedName = findFact('name') || userName;
-    const goal = findFact('goal');
-    if (savedName) details.push('نام: ' + savedName);
-    if (goal) details.push('هدف یا پروژه: ' + goal);
-    if (!details.length) return 'فعلاً اطلاعات شخصی مشخصی ذخیره نکرده‌ام. می‌توانی نام یا هدفت را به من بگویی.';
-    return 'این اطلاعات در حافظهٔ محلی ذخیره شده‌اند:\n' + details.map(x => '• ' + x).join('\n');
-  }
+  if (!details.length) return '';
 
-  if (/یادت هست|یادت میاد|قبلا چی گفتم|قبلاً چی گفتم/.test(t)) {
-    const past = findPastMessages(raw.replace(/یادت هست|یادت میاد|قبلا چی گفتم|قبلاً چی گفتم/g, '').trim());
-    if (past.length) {
-      return 'چند پیام مرتبط از تاریخچه پیدا کردم:\n' +
-        past.map(x => '• «' + x.text + '» (گفتگو: ' + x.title + ')').join('\n');
-    }
-    const all = chats.flatMap(c => c.messages.filter(m => m.role === 'user').map(m => m.text));
-    if (all.length) return 'پیام‌های قبلی در تاریخچه هستند، اما برای این سؤال مورد مرتبطی پیدا نکردم. اگر موضوع را دقیق‌تر بگویی بهتر جست‌وجو می‌کنم.';
-    return 'هنوز پیام قبلی‌ای برای جست‌وجو وجود ندارد.';
-  }
-
-  if (/سلام|درود|صبح بخیر|عصر بخیر|شب بخیر/.test(t)) {
-    return `سلام${userName ? ' ' + userName : ''}! 👋 خوش اومدی. امروز دوست داری دربارهٔ چی صحبت کنیم؟`;
-  }
-
-  if (/خودت را معرفی کن|تو کی هستی|روویا چی هست|معرفی خودت/.test(t)) {
-    return 'من روویا هستم؛ یک دستیار شخصی ساده که در این نسخه می‌تواند گفتگوها را در مرورگر ذخیره کند، بعضی اطلاعات را به خاطر بسپارد و به پرسش‌های رایج پاسخ دهد. هنوز به مدل هوش مصنوعی آنلاین متصل نیستم.';
-  }
-
-  if (/چه کارهایی می توانی|چه کارهایی بلدی|چیکار می تونی/.test(t)) {
-    return 'در این نسخه می‌توانم:\n• تاریخچهٔ گفتگوها را نگه دارم.\n• نام و چند اطلاعات مشخص را به خاطر بسپارم.\n• در پیام‌های قبلی جست‌وجو کنم.\n• به پرسش‌های رایج و سلام‌واحوال‌پرسی پاسخ بدهم.\n\nبرای پاسخ‌گویی آزاد و تحلیل واقعی، باید بعداً یک مدل هوش مصنوعی به روویا وصل شود.';
-  }
-
-  if (/ممنون|مرسی|سپاس/.test(t)) {
-    return 'خواهش می‌کنم! 😊 هر وقت خواستی ادامه می‌دهیم.';
-  }
-
-  if (/خسته ام|حالم خوب نیست|ناراحتم/.test(t)) {
-    return 'متأسفم که این‌طور احساس می‌کنی. اگر دوست داری، می‌توانی بیشتر درباره‌اش بگویی تا با هم بررسی‌اش کنیم.';
-  }
-
-  if (/ساعت چنده|امروز چندمه|تاریخ امروز/.test(t)) {
-    return 'برای اینکه تاریخ یا ساعت دقیق را بگویم، باید به منبع زمان معتبر متصل باشم. فعلاً نمی‌توانم آن را به‌صورت زنده بررسی کنم.';
-  }
-
-  if (/خبر|قیمت دلار|قیمت طلا|قیمت بیت کوین/.test(t)) {
-    return 'برای خبرها و قیمت‌های لحظه‌ای باید منبع زنده به روویا متصل شود. این نسخه به اینترنت برای دریافت داده‌های زنده وصل نیست.';
-  }
-
-  if (t.endsWith('؟') || t.endsWith('?')) {
-    return 'سؤالت را دریافت کردم. در این نسخه پاسخ‌ها بر اساس الگوهای ساده ساخته می‌شوند، پس ممکن است پاسخ دقیقش را نداشته باشم. می‌توانی سؤال را کمی واضح‌تر بنویسی یا موضوع را با جزئیات بیشتری توضیح بدهی.';
-  }
-
-  return `پیامت را دریافت کردم${userName ? '، ' + userName : ''}. 😊\n\nمی‌توانیم بیشتر دربارهٔ همین موضوع صحبت کنیم. توجه داشته باش که هنوز مدل هوش مصنوعی واقعی به روویا وصل نشده و پاسخ‌ها محدود به قواعد همین نسخه هستند.`;
+  return '\n\nاطلاعاتی که کاربر قبلاً گفته و در حافظه محلی ذخیره شده:\n' +
+    details.join('\n');
 }
 
 let sendInProgress = false;
 
 async function sendMessage(text) {
   const message = (text ?? input.value).trim();
+
   if (!message || sendInProgress) return;
 
-  if (!currentChat()) createChat();
+  if (!currentChat()) {
+    createChat();
+  }
 
   const chatId = currentChat().id;
+
   addMessage('user', message);
+  updateMemory(message);
 
   input.value = '';
   input.style.height = 'auto';
+
   sendInProgress = true;
   input.disabled = true;
   $('send').disabled = true;
@@ -449,15 +726,33 @@ async function sendMessage(text) {
   render();
 
   try {
-    const response = await fetch(
-      /api/chat
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ message })
-      }
-    );
+    // پیام‌های قبلی برای حفظ پیوستگی گفتگو ارسال می‌شوند.
+    const history = chat
+      ? chat.messages
+          .filter(m =>
+            (m.role === 'user' || m.role === 'assistant') &&
+            !m.pendingId
+          )
+          .slice(0, -1)
+          .slice(-12)
+          .map(m => ({
+            role: m.role,
+            content: String(m.text || '').slice(0, 6000)
+          }))
+      : [];
+
+    const memoryContext = getMemoryContext();
+
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        message: message + memoryContext,
+        history
+      })
+    });
 
     const data = await response.json().catch(() => ({}));
 
@@ -467,7 +762,10 @@ async function sendMessage(text) {
       );
     }
 
-    if (typeof data.reply !== 'string' || !data.reply.trim()) {
+    if (
+      typeof data.reply !== 'string' ||
+      !data.reply.trim()
+    ) {
       throw new Error('پاسخ خالی از سرور دریافت شد.');
     }
 
@@ -484,6 +782,7 @@ async function sendMessage(text) {
         time: Date.now()
       });
     }
+
   } catch (error) {
     const targetChat = chats.find(c => c.id === chatId);
 
@@ -494,29 +793,36 @@ async function sendMessage(text) {
 
       targetChat.messages.push({
         role: 'assistant',
-        text: 'اتصال به هوش مصنوعی ناموفق بود. ' +
+        text:
+          'اتصال به هوش مصنوعی ناموفق بود.\n' +
           (error.message || 'لطفاً دوباره تلاش کن.'),
         time: Date.now()
       });
     }
+
   } finally {
     saveAll();
+
     sendInProgress = false;
     input.disabled = false;
     $('send').disabled = false;
+
     render();
     input.focus();
   }
 }
 
+// ساخت گفت‌وگوی جدید
 $('newChat').onclick = createChat;
 $('mobileNew').onclick = createChat;
 
+// ارسال پیام
 form.addEventListener('submit', event => {
   event.preventDefault();
   sendMessage();
 });
 
+// ارسال با Enter
 input.addEventListener('keydown', event => {
   if (event.key === 'Enter' && !event.shiftKey) {
     event.preventDefault();
@@ -524,16 +830,23 @@ input.addEventListener('keydown', event => {
   }
 });
 
+// تنظیم ارتفاع کادر پیام
 input.addEventListener('input', () => {
   input.style.height = 'auto';
-  input.style.height = Math.min(input.scrollHeight, 160) + 'px';
+  input.style.height =
+    Math.min(input.scrollHeight, 160) + 'px';
 });
 
+// دکمه‌های پیشنهاد سؤال
 document.addEventListener('click', event => {
   const btn = event.target.closest('[data-prompt]');
-  if (btn) sendMessage(btn.dataset.prompt);
+
+  if (btn) {
+    sendMessage(btn.dataset.prompt);
+  }
 });
 
+// تنظیمات
 $('settings').onclick = () => {
   $('userName').value = userName;
   $('settingsModal').style.display = 'flex';
@@ -543,23 +856,37 @@ $('closeSettings').onclick = () => {
   $('settingsModal').style.display = 'none';
 };
 
+// ذخیره نام
 $('saveName').onclick = () => {
   userName = $('userName').value.trim().slice(0, 50);
-  if (userName) rememberFact('name', userName);
-  else facts = facts.filter(f => f.key !== 'name');
+
+  if (userName) {
+    rememberFact('name', userName);
+  } else {
+    facts = facts.filter(f => f.key !== 'name');
+  }
+
   saveAll();
+
   $('settingsModal').style.display = 'none';
   render();
 };
 
+// حذف همه گفتگوها
 $('clearChats').onclick = () => {
-  if (!confirm('همهٔ گفتگوها حذف شوند؟ این کار قابل بازگشت نیست.')) return;
+  if (!confirm('همهٔ گفتگوها حذف شوند؟ این کار قابل بازگشت نیست.')) {
+    return;
+  }
+
   chats = [];
   activeId = null;
+
   createChat();
+
   $('settingsModal').style.display = 'none';
 };
 
+// خروجی گرفتن از تاریخچه
 $('exportChats').onclick = () => {
   const data = {
     exportedAt: new Date().toISOString(),
@@ -567,37 +894,54 @@ $('exportChats').onclick = () => {
     userName,
     facts
   };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+
+  const blob = new Blob(
+    [JSON.stringify(data, null, 2)],
+    { type: 'application/json' }
+  );
+
   const url = URL.createObjectURL(blob);
+
   const a = document.createElement('a');
   a.href = url;
   a.download = 'rovia-history.json';
   a.click();
+
   URL.revokeObjectURL(url);
 };
 
+// بستن پنجره تنظیمات با لمس بیرون آن
 $('settingsModal').addEventListener('click', event => {
   if (event.target === $('settingsModal')) {
     $('settingsModal').style.display = 'none';
   }
 });
 
-if (!chats.length) {
-  const oldChats = loadJSON(STORAGE_KEY, []);
-  chats = Array.isArray(oldChats) ? oldChats : [];
+// بازیابی گفتگوهای قبلی
+if (!Array.isArray(chats)) {
+  chats = [];
 }
 
 if (!currentChat()) {
-  if (chats.length) activeId = chats[0].id;
-  else {
-    const c = { id: makeId(), title: 'گفت‌وگوی جدید', messages: [], created: Date.now() };
+  if (chats.length) {
+    activeId = chats[0].id;
+  } else {
+    const c = {
+      id: makeId(),
+      title: 'گفت‌وگوی جدید',
+      messages: [],
+      created: Date.now()
+    };
+
     chats.push(c);
     activeId = c.id;
   }
 }
 
+// اجرای اولیه
 render();
 saveAll();
+
 </script>
 </body>
 </html>
