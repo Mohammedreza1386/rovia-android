@@ -448,16 +448,28 @@ async function sendMessage(text) {
   saveAll();
   render();
 
-  try {
-    const response = await fetch(
-      /api/chat
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify({ message })
-      }
-    );
+    try {
+    const history = chat
+      ? chat.messages
+          .filter(m =>
+            (m.role === 'user' || m.role === 'assistant') &&
+            !m.pendingId
+          )
+          .slice(0, -1)
+          .slice(-12)
+          .map(m => ({
+            role: m.role,
+            content: String(m.text || '').slice(0, 6000)
+          }))
+      : [];
+
+    const response = await fetch('/api/chat', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ message, history })
+    });
 
     const data = await response.json().catch(() => ({}));
 
